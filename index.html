@@ -47,11 +47,14 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
   .brand{display:flex;align-items:center;gap:12px}
   .brand img{width:34px;height:34px}
-  .brand span{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em;line-height:1.35;color:var(--purple2);border:1px solid #3b2f63;background:#16142a;border-radius:4px;padding:4px 10px}
+  .brand span{font-size:17px;font-weight:600;line-height:1}
+  .brand b{font-weight:800;font-size:20px;color:var(--text);margin-right:3px}
+  .brand em{font-style:normal;color:var(--purple2)}
+  .brand{flex:none}
   .brand span{white-space:nowrap}
   header .wrap{gap:20px}
   header .btn{padding:10px 22px;font-size:15px;white-space:nowrap}
-  nav{display:flex;align-items:center;gap:26px;margin:0 auto}
+  nav{display:flex;align-items:center;gap:20px;margin:0 0 0 auto}
   nav a{font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
   nav a:hover{color:var(--text);border-color:var(--purple)}
   nav a:focus-visible,.brand:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--purple2);outline-offset:4px}
@@ -138,7 +141,7 @@
   footer{border-top:1px solid #15151f;padding:36px 0;text-align:center;color:var(--muted);font-size:14px}
   footer img{width:40px;margin:0 auto 16px}
 
-  @media (max-width:1180px){
+  @media (max-width:1230px){
     header .btn{margin-left:auto}
     .menu-btn{display:flex}
     nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;background:#0c0c13;border-bottom:1px solid #26263a;padding:8px 24px 16px;max-height:calc(100vh - 78px);overflow:auto}
@@ -161,15 +164,19 @@
     header .btn{padding:10px 14px;font-size:14px;white-space:nowrap}
     .brand{gap:8px}
     .brand img{width:28px;height:28px}
-    .brand span{font-size:11px;padding:4px 8px}
   }
   @media (max-width:480px){
     header .wrap{gap:10px;padding:0 16px}
     header .btn{padding:10px 12px;font-size:13px}
     .brand img{display:none}
-    .brand span{font-family:Outfit,system-ui,sans-serif;font-size:11px;letter-spacing:0;border:none;background:none;padding:0}
+    .brand span{font-size:11px}
+    .brand b{font-size:14px;margin-right:0}
     .menu-btn{width:38px;height:38px}
     .pill{font-size:11px;padding:6px 12px}
+  }
+  @media (max-width:374px){
+    .brand em{display:none}
+    .brand b{font-size:20px}
   }
 </style>
 </head>
@@ -177,7 +184,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="img/logo-opentelemetry.png" alt=""><span>OpenTelemetry<br>Do Zero à Implementação</span></a>
+    <a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="img/logo-opentelemetry.png" alt=""><span><b>OTel</b> <em>Do Zero à Implementação</em></span></a>
     <nav id="menu" aria-label="Menu principal">
       <a href="#beneficios">Benefícios</a>
       <a href="#publico">Para quem</a>
@@ -185,7 +192,7 @@
       <a href="#instrutor">Instrutor</a>
       <a href="#investimento">Investimento</a>
       <a href="#faq">FAQ</a>
-      <a href="https://forms.gle/V1Y6uihry6ugbsZS8" target="_blank" rel="noopener">Checklist gratuito ↗</a>
+      <a href="https://forms.gle/V1Y6uihry6ugbsZS8" target="_blank" rel="noopener">Checklist ↗</a>
     </nav>
     <a class="btn btn-buy js-compra" href="#investimento">Garantir Vaga</a>
     <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -251,7 +258,7 @@
     <div class="mods">
       <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 01</span><span>Introdução à Observabilidade</span></span></summary><p>Entenda a diferença entre monitoramento e observabilidade, os três pilares (logs, métricas e traces) e por que o OpenTelemetry virou o padrão de mercado.</p></details>
       <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 02</span><span>Conceitos de OpenTelemetry</span></span></summary><p>Conheça a arquitetura do OpenTelemetry: API, SDK, Collector, o protocolo OTLP, os tipos de instrumentação e a integração com backends.</p></details>
-      <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 03</span><span>Configurando o Ambiente de Lab</span><em>Hands-on</em></span></summary><p>Prepare o laboratório no GitHub Codespaces e suba a stack com Docker Compose: Collector, Jaeger e Prometheus. Inclui dicas de uso e solução de problemas.</p></details>
+      <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 03</span><span>Configurando o Ambiente de Lab</span><em>Hands-on</em></span></summary><p>Acesse o laboratório online e suba a stack com Docker Compose: Collector, Jaeger e Prometheus. Inclui dicas de uso e solução de problemas.</p></details>
       <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 04</span><span>Instrumentação: Conceitos e Tipos</span></span></summary><p>Compare as abordagens zero-code, libraries e manual, veja como elas diferem dos agentes proprietários e aprenda a escolher a certa para cada cenário.</p></details>
       <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 05</span><span>Auto-Instrumentation</span><em>Hands-on</em></span></summary><p>Instrumente aplicações Java (Spring Boot) e Python (Flask) sem alterar o código-fonte e visualize os traces no Jaeger.</p></details>
       <details name="modulos"><summary><span class="mod-t"><span class="mono">Módulo 06</span><span>Instrumentation Libraries</span><em>Hands-on</em></span></summary><p>Vá além do zero-code: crie spans customizados em Java, com annotations, e em Python, com a API, e enriqueça os traces com atributos de negócio.</p></details>
@@ -366,7 +373,7 @@ FIM-DEPOIMENTOS
   <div class="wrap">
     <img src="img/logo-opentelemetry.png" alt="Logo do OpenTelemetry">
     <p>OpenTelemetry: Do Zero à Implementação. Todos os direitos reservados.</p>
-    <p>Curso independente, sem vínculo oficial com o projeto OpenTelemetry ou a CNCF. OpenTelemetry é marca da The Linux Foundation.</p>
+    <p>OpenTelemetry é marca da The Linux Foundation.</p>
   </div>
 </footer>
 
