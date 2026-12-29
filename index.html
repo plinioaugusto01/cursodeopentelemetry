@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Política de segurança: só executa scripts deste site e só envia dados ao Grafana -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://faro-collector-prod-sa-east-1.grafana.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenTelemetry: Do Zero à Implementação</title>
 <meta name="description" content="Aprenda a instrumentar aplicações, configurar o Collector e levar traces, métricas e logs para produção, sem ficar preso a um fornecedor.">
@@ -9,17 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<!--
-  ============================================================
-  LINK DOS BOTÕES "Garantir Vaga" e "Quero Dominar o OpenTelemetry".
-  Por enquanto: formulário da pré-lista do curso (Google Forms).
-  Quando as vendas abrirem, troque pelo link do checkout da Hotmart.
-  Se o valor não começar com https://, os botões levam à seção de preço.
-  ============================================================
--->
-<script>
-  const LINK_COMPRA = "https://docs.google.com/forms/d/e/1FAIpQLScZ8le1P6u7MSOpT0EDIFvapNOMSpcMpUh1C85qStDi93vwzg/viewform";
-</script>
+<!-- O link dos botões "Garantir Vaga" e "Quero Dominar o OpenTelemetry" fica em js/site.js -->
+<script src="js/site.js" defer></script>
+<!-- Monitoramento (Grafana Faro): configuração em js/monitoramento.js -->
+<script src="js/vendor/faro-web-sdk-2.18.0.iife.js" defer></script>
+<script src="js/vendor/faro-web-tracing-2.18.0.iife.js" defer></script>
+<script src="js/monitoramento.js" defer></script>
 <style>
   :root{
     --bg:#08080c; --bg2:#0e0e15; --card:#12121a; --line:#26263a;
@@ -331,11 +328,5 @@ FIM-DEPOIMENTOS
   </div>
 </footer>
 
-<script>
-  // Aplica o link de compra a todos os botões marcados com "js-compra".
-  if (LINK_COMPRA.startsWith("https://")) {
-    document.querySelectorAll(".js-compra").forEach(function (a) { a.href = LINK_COMPRA; a.target = "_blank"; a.rel = "noopener"; });
-  }
-</script>
 </body>
 </html>
