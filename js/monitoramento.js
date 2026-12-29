@@ -1,4 +1,4 @@
-// Monitoramento da página com Grafana Faro (acessos, performance e erros).
+// Monitoramento da página com Grafana Faro (acessos, performance, erros e session replay).
 // As bibliotecas ficam em js/vendor, em versão fixa, sem depender de CDN externa.
 // A URL do coletor é pública por natureza: a proteção é a lista de origens
 // permitidas (CORS) configurada no Grafana Cloud.
@@ -19,6 +19,16 @@
     });
     if (faro && window.GrafanaFaroWebTracing) {
       faro.instrumentations.add(new window.GrafanaFaroWebTracing.TracingInstrumentation());
+    }
+    // Session replay: grava navegação, cliques e rolagem para reprodução no Grafana.
+    if (faro && window.GrafanaFaroInstrumentationReplay) {
+      faro.instrumentations.add(new window.GrafanaFaroInstrumentationReplay.ReplayInstrumentation({
+        samplingRate: 1, // fração das sessões gravadas: 1 = 100%, 0.2 = 20%, 0 = desliga
+        maskAllInputs: true, // nada do que for digitado é gravado
+        maskTextSelector: ".grafana-mask", // use esta classe para esconder um texto
+        blockSelector: '.grafana-block, input[type="hidden"]', // ... ou um bloco inteiro
+        ignoreSelector: ".grafana-ignore"
+      }));
     }
   } catch (e) {
     console.warn("Monitoramento indisponível:", e);
