@@ -1,10 +1,9 @@
 // ============================================================
 // LINK DOS BOTÕES "Garantir Vaga" e "Quero Dominar o OpenTelemetry".
-// Por enquanto: formulário da pré-lista do curso (Google Forms).
-// Quando as vendas abrirem, troque pelo link do checkout da Hotmart.
+// Leva ao checkout do curso na Hotmart.
 // Se o valor não começar com https://, os botões levam à seção de preço.
 // ============================================================
-const LINK_COMPRA = "https://docs.google.com/forms/d/e/1FAIpQLScZ8le1P6u7MSOpT0EDIFvapNOMSpcMpUh1C85qStDi93vwzg/viewform";
+const LINK_COMPRA = "https://pay.hotmart.com/D106833610H";
 
 // Aplica o link de compra a todos os botões marcados com "js-compra".
 if (LINK_COMPRA.startsWith("https://")) {
