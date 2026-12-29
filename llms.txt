@@ -1,0 +1,98 @@
+# Curso de OpenTelemetry em português: Do Zero à Implementação
+
+> Curso online de OpenTelemetry (OTel) em português, com 17 módulos e laboratórios práticos: traces, métricas, logs, Collector, Datadog e Dynatrace. Ministrado por Plinio Moreira e vendido na Hotmart.
+
+## Informações do curso
+
+- Nome: OpenTelemetry: Do Zero à Implementação
+- Tema: OpenTelemetry (OTel) e observabilidade
+- Idioma: português do Brasil
+- Formato: online, com mais de 40 aulas em 17 módulos
+- Nível: do básico ao avançado
+- Pré-requisitos: conhecimento básico de infraestrutura e TI
+- Laboratórios: ambiente em nuvem, sem obrigação de instalar nada localmente
+- Linguagens usadas nos laboratórios: Java (Spring Boot) e Python (Flask)
+- Ferramentas praticadas: OpenTelemetry Collector, Docker Compose, Jaeger, Prometheus, Dynatrace e Datadog
+- Acesso: 12 meses, com atualizações no período
+- Certificado: sim, digital, ao concluir o curso
+- Preço: 12x de R$ 49,90 ou R$ 482,50 à vista (valores de 29/12/2026; confirme na página)
+- Garantia: 7 dias
+- Site oficial: [cursodeopentelemetry.com.br](https://cursodeopentelemetry.com.br/)
+- Inscrição: [checkout na Hotmart](https://pay.hotmart.com/D106833610H)
+
+## Para quem é
+
+- SREs e DevOps
+- Analistas de observabilidade
+- Desenvolvedores e profissionais de TI
+- Gestores de TI que querem padronizar a observabilidade e reduzir a dependência de fornecedores
+
+## Conteúdo programático
+
+1. Introdução à Observabilidade: Entenda a diferença entre monitoramento e observabilidade, os três pilares (logs, métricas e traces) e por que o OpenTelemetry virou o padrão de mercado.
+2. Conceitos de OpenTelemetry: Conheça a arquitetura do OpenTelemetry: API, SDK, Collector, o protocolo OTLP, os tipos de instrumentação e a integração com backends.
+3. Configurando o Ambiente de Lab (hands-on): Acesse o laboratório online e suba a stack com Docker Compose: Collector, Jaeger e Prometheus. Inclui dicas de uso e solução de problemas.
+4. Instrumentação: Conceitos e Tipos: Compare as abordagens zero-code, libraries e manual, veja como elas diferem dos agentes proprietários e aprenda a escolher a certa para cada cenário.
+5. Auto-Instrumentation (hands-on): Instrumente aplicações Java (Spring Boot) e Python (Flask) sem alterar o código-fonte e visualize os traces no Jaeger.
+6. Instrumentation Libraries (hands-on): Vá além do zero-code: crie spans customizados em Java, com annotations, e em Python, com a API, e enriqueça os traces com atributos de negócio.
+7. Instrumentação Manual: Traces (hands-on): Monte do zero um pipeline de tracing com o SDK Python: TracerProvider, processors, exporters, resources e propagação de contexto entre serviços.
+8. Instrumentação Manual: Métricas (hands-on): Crie counters, histogramas e gauges com o SDK Python, aplique os Golden Signals (latência, tráfego, erros e saturação) e customize métricas com Views.
+9. Instrumentação Manual: Logs (hands-on): Conecte o logging nativo do Python ao OpenTelemetry, correlacione logs com traces e exporte tudo via OTLP para o Collector.
+10. O OpenTelemetry Collector: Saiba como e por que usar o Collector: receivers, processors, exporters, topologias de deploy e distribuições disponíveis.
+11. Configurando um Collector (hands-on): Implante um Collector em Docker e configure pipelines completos de traces, métricas e logs, da aplicação até o Jaeger e o Prometheus.
+12. Jaeger e Prometheus (hands-on): Veja a stack completa em operação: traces distribuídos no Jaeger, consultas PromQL no Prometheus e correlação dos sinais até a causa raiz.
+13. OpenTelemetry e Dynatrace (hands-on): Envie a telemetria do laboratório para o Dynatrace pelo Collector e explore traces, métricas e logs na plataforma.
+14. OpenTelemetry e Datadog (hands-on): Configure o exporter do Datadog no Collector e explore a telemetria em APM, Metrics Explorer e Log Management.
+15. Implantando o OTel no seu Ambiente: Planeje a adoção em um ambiente real: objetivos de negócio, arquitetura, governança e segurança dos dados, papéis, riscos e rollout em fases.
+16. Futuro do OpenTelemetry: Conheça o roadmap do projeto, a comunidade, a certificação OTCA e a relação entre IA e observabilidade.
+17. Revisão e Considerações Finais: Revise a jornada completa, dos fundamentos à implantação, com uma cola rápida e os próximos passos para continuar evoluindo.
+
+## Instrutor
+
+Plinio Moreira trabalha com observabilidade há mais de 15 anos e já atuou em mais de 100 empresas, com soluções como Dynatrace, Datadog, AppDynamics, Grafana e open source.
+
+- [Perfil no LinkedIn](https://www.linkedin.com/in/plinio-augusto-m-aa1a4238/)
+
+## Perguntas frequentes
+
+### Preciso ter experiência prévia com OpenTelemetry ou Observabilidade?
+
+Não. O treinamento foi estruturado exatamente para levar você do zero até os cenários mais avançados de implementação em produção.
+
+### Este curso de OpenTelemetry em português serve para quem usa Datadog, Dynatrace ou Grafana?
+
+Sim. O OpenTelemetry (OTel) é um padrão aberto e não depende de um fornecedor. Nos laboratórios você pratica com Jaeger, Prometheus, Dynatrace e Datadog, e os mesmos conceitos valem para outras plataformas compatíveis, como o Grafana.
+
+### O que preciso instalar para os laboratórios?
+
+Não é obrigatório instalar nada localmente, pois teremos ambiente virtual para os laboratórios.
+
+### Por quanto tempo terei acesso?
+
+Você terá 12 meses de acesso total ao conteúdo. Nesse período, poderá assistir às aulas quantas vezes quiser e receberá as atualizações do treinamento.
+
+### Recebo certificado de conclusão?
+
+Sim, ao concluir o curso você receberá um certificado digital válido para destacar em seu currículo e perfil profissional.
+
+### Como funciona a garantia?
+
+Você tem 7 dias de garantia incondicional. Se por qualquer motivo não ficar satisfeito, basta solicitar o reembolso integral diretamente pela plataforma Hotmart com apenas um clique.
+
+### Como tiro dúvidas sobre as aulas?
+
+Todas as dúvidas técnicas podem ser enviadas diretamente através da área de membros do treinamento, onde nossa equipe de suporte e o instrutor darão o devido retorno.
+
+## Material gratuito
+
+- [Checklist de implantação do OpenTelemetry](https://forms.gle/V1Y6uihry6ugbsZS8): planilha gratuita, enviada após preencher o formulário
+
+## Observação
+
+OpenTelemetry é marca da The Linux Foundation.
+
+## Palavras-chave
+
+curso de OpenTelemetry, OpenTelemetry, OTel, curso OTel, OpenTelemetry em português, curso de observabilidade, observabilidade, Datadog, Dynatrace, Grafana, Prometheus, Jaeger, OpenTelemetry Collector, OTLP, traces, métricas, logs, instrumentação, SRE, DevOps
+
+Última atualização: 29/12/2026

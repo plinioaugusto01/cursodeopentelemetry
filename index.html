@@ -5,8 +5,204 @@
 <!-- Política de segurança: só executa scripts deste site e só envia dados ao Grafana -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://faro-collector-prod-sa-east-1.grafana.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenTelemetry: Do Zero à Implementação</title>
-<meta name="description" content="Aprenda a instrumentar aplicações, configurar o Collector e levar traces, métricas e logs para produção, sem ficar preso a um fornecedor.">
+<title>Curso de OpenTelemetry em Português: Do Zero à Implementação</title>
+<meta name="description" content="Curso online de OpenTelemetry (OTel) em português, com 17 módulos e laboratórios práticos: traces, métricas, logs, Collector, Datadog e Dynatrace.">
+<meta name="keywords" content="curso de OpenTelemetry, OpenTelemetry, OTel, curso OTel, OpenTelemetry em português, curso de observabilidade, observabilidade, Datadog, Dynatrace, Grafana, Prometheus, Jaeger, OpenTelemetry Collector, OTLP, traces, métricas, logs, instrumentação, SRE, DevOps">
+<meta name="author" content="Plinio Moreira">
+<link rel="canonical" href="https://cursodeopentelemetry.com.br/">
+<!-- Prévia do link no WhatsApp, LinkedIn e outras redes -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Curso de OpenTelemetry">
+<meta property="og:url" content="https://cursodeopentelemetry.com.br/">
+<meta property="og:title" content="Curso de OpenTelemetry em Português: Do Zero à Implementação">
+<meta property="og:description" content="Curso online de OpenTelemetry (OTel) em português, com 17 módulos e laboratórios práticos: traces, métricas, logs, Collector, Datadog e Dynatrace.">
+<meta property="og:image" content="https://cursodeopentelemetry.com.br/img/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTelemetry - Do Zero à Implementação, com telescópio e painéis de traces, métricas e logs">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Dados estruturados do curso: se mudar preço ou módulos na página, atualize aqui e no llms.txt -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://cursodeopentelemetry.com.br/#site",
+   "url": "https://cursodeopentelemetry.com.br/",
+   "name": "Curso de OpenTelemetry",
+   "inLanguage": "pt-BR"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://cursodeopentelemetry.com.br/#instrutor",
+   "name": "Plinio Moreira",
+   "jobTitle": "Especialista em observabilidade",
+   "image": "https://cursodeopentelemetry.com.br/img/plinio-moreira.jpg",
+   "sameAs": [
+    "https://www.linkedin.com/in/plinio-augusto-m-aa1a4238/"
+   ]
+  },
+  {
+   "@type": "Course",
+   "@id": "https://cursodeopentelemetry.com.br/#curso",
+   "name": "OpenTelemetry: Do Zero à Implementação",
+   "alternateName": [
+    "Curso de OpenTelemetry em português",
+    "Curso de OTel"
+   ],
+   "description": "Curso online de OpenTelemetry (OTel) em português, com 17 módulos e laboratórios práticos: traces, métricas, logs, Collector, Datadog e Dynatrace.",
+   "url": "https://cursodeopentelemetry.com.br/",
+   "image": [
+    "https://cursodeopentelemetry.com.br/img/compartilhar.jpg",
+    "https://cursodeopentelemetry.com.br/img/capa-curso.jpg"
+   ],
+   "inLanguage": "pt-BR",
+   "keywords": "curso de OpenTelemetry, OpenTelemetry, OTel, curso OTel, OpenTelemetry em português, curso de observabilidade, observabilidade, Datadog, Dynatrace, Grafana, Prometheus, Jaeger, OpenTelemetry Collector, OTLP, traces, métricas, logs, instrumentação, SRE, DevOps",
+   "coursePrerequisites": "Conhecimento básico de infraestrutura e TI",
+   "educationalLevel": "Do básico ao avançado",
+   "provider": {
+    "@id": "https://cursodeopentelemetry.com.br/#instrutor"
+   },
+   "about": [
+    "OpenTelemetry",
+    "Observabilidade",
+    "OpenTelemetry Collector",
+    "Prometheus",
+    "Jaeger",
+    "Dynatrace",
+    "Datadog"
+   ],
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "SREs, DevOps, analistas de observabilidade, desenvolvedores e gestores de TI"
+   },
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Online",
+    "inLanguage": "pt-BR",
+    "instructor": {
+     "@id": "https://cursodeopentelemetry.com.br/#instrutor"
+    }
+   },
+   "syllabusSections": [
+    {
+     "@type": "Syllabus",
+     "position": 1,
+     "name": "Introdução à Observabilidade",
+     "description": "Entenda a diferença entre monitoramento e observabilidade, os três pilares (logs, métricas e traces) e por que o OpenTelemetry virou o padrão de mercado."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 2,
+     "name": "Conceitos de OpenTelemetry",
+     "description": "Conheça a arquitetura do OpenTelemetry: API, SDK, Collector, o protocolo OTLP, os tipos de instrumentação e a integração com backends."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 3,
+     "name": "Configurando o Ambiente de Lab",
+     "description": "Acesse o laboratório online e suba a stack com Docker Compose: Collector, Jaeger e Prometheus. Inclui dicas de uso e solução de problemas."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 4,
+     "name": "Instrumentação: Conceitos e Tipos",
+     "description": "Compare as abordagens zero-code, libraries e manual, veja como elas diferem dos agentes proprietários e aprenda a escolher a certa para cada cenário."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 5,
+     "name": "Auto-Instrumentation",
+     "description": "Instrumente aplicações Java (Spring Boot) e Python (Flask) sem alterar o código-fonte e visualize os traces no Jaeger."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 6,
+     "name": "Instrumentation Libraries",
+     "description": "Vá além do zero-code: crie spans customizados em Java, com annotations, e em Python, com a API, e enriqueça os traces com atributos de negócio."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 7,
+     "name": "Instrumentação Manual: Traces",
+     "description": "Monte do zero um pipeline de tracing com o SDK Python: TracerProvider, processors, exporters, resources e propagação de contexto entre serviços."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 8,
+     "name": "Instrumentação Manual: Métricas",
+     "description": "Crie counters, histogramas e gauges com o SDK Python, aplique os Golden Signals (latência, tráfego, erros e saturação) e customize métricas com Views."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 9,
+     "name": "Instrumentação Manual: Logs",
+     "description": "Conecte o logging nativo do Python ao OpenTelemetry, correlacione logs com traces e exporte tudo via OTLP para o Collector."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 10,
+     "name": "O OpenTelemetry Collector",
+     "description": "Saiba como e por que usar o Collector: receivers, processors, exporters, topologias de deploy e distribuições disponíveis."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 11,
+     "name": "Configurando um Collector",
+     "description": "Implante um Collector em Docker e configure pipelines completos de traces, métricas e logs, da aplicação até o Jaeger e o Prometheus."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 12,
+     "name": "Jaeger e Prometheus",
+     "description": "Veja a stack completa em operação: traces distribuídos no Jaeger, consultas PromQL no Prometheus e correlação dos sinais até a causa raiz."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 13,
+     "name": "OpenTelemetry e Dynatrace",
+     "description": "Envie a telemetria do laboratório para o Dynatrace pelo Collector e explore traces, métricas e logs na plataforma."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 14,
+     "name": "OpenTelemetry e Datadog",
+     "description": "Configure o exporter do Datadog no Collector e explore a telemetria em APM, Metrics Explorer e Log Management."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 15,
+     "name": "Implantando o OTel no seu Ambiente",
+     "description": "Planeje a adoção em um ambiente real: objetivos de negócio, arquitetura, governança e segurança dos dados, papéis, riscos e rollout em fases."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 16,
+     "name": "Futuro do OpenTelemetry",
+     "description": "Conheça o roadmap do projeto, a comunidade, a certificação OTCA e a relação entre IA e observabilidade."
+    },
+    {
+     "@type": "Syllabus",
+     "position": 17,
+     "name": "Revisão e Considerações Finais",
+     "description": "Revise a jornada completa, dos fundamentos à implantação, com uma cola rápida e os próximos passos para continuar evoluindo."
+    }
+   ],
+   "offers": {
+    "@type": "Offer",
+    "category": "Paid",
+    "price": "482.50",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://pay.hotmart.com/D106833610H"
+   }
+  }
+ ]
+}
+</script>
 <link rel="icon" href="img/logo-opentelemetry.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,7 +413,7 @@
       </div>
       <div class="checks"><span>+ de 40 aulas</span><span>Certificado de Conclusão</span></div>
     </div>
-    <div class="cover"><img src="img/capa-curso.jpg" width="1024" height="1024" alt="OpenTelemetry Curso Capa"></div>
+    <div class="cover"><img src="img/capa-curso.jpg" width="1024" height="1024" alt="Capa do curso OpenTelemetry: Do Zero à Implementação"></div>
   </div>
 </section>
 
@@ -360,6 +556,7 @@ FIM-DEPOIMENTOS
     <h2>Perguntas Frequentes</h2>
     <div class="faq" style="text-align:left">
       <details><summary>Preciso ter experiência prévia com OpenTelemetry ou Observabilidade?</summary><p>Não. O treinamento foi estruturado exatamente para levar você do zero até os cenários mais avançados de implementação em produção.</p></details>
+      <details><summary>Este curso de OpenTelemetry em português serve para quem usa Datadog, Dynatrace ou Grafana?</summary><p>Sim. O OpenTelemetry (OTel) é um padrão aberto e não depende de um fornecedor. Nos laboratórios você pratica com Jaeger, Prometheus, Dynatrace e Datadog, e os mesmos conceitos valem para outras plataformas compatíveis, como o Grafana.</p></details>
       <details><summary>O que preciso instalar para os laboratórios?</summary><p>Não é obrigatório instalar nada localmente, pois teremos ambiente virtual para os laboratórios.</p></details>
       <details><summary>Por quanto tempo terei acesso?</summary><p>Você terá 12 meses de acesso total ao conteúdo. Nesse período, poderá assistir às aulas quantas vezes quiser e receberá as atualizações do treinamento.</p></details>
       <details><summary>Recebo certificado de conclusão?</summary><p>Sim, ao concluir o curso você receberá um certificado digital válido para destacar em seu currículo e perfil profissional.</p></details>
