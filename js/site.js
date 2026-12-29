@@ -14,3 +14,19 @@ if (LINK_COMPRA.startsWith("https://")) {
     a.rel = "noopener";
   });
 }
+
+// Menu do topo em telas menores: abre no botão e fecha ao escolher um item, com Esc ou clicando fora.
+(function () {
+  const botao = document.querySelector(".menu-btn");
+  const menu = document.getElementById("menu");
+  if (!botao || !menu) return;
+  function abrir(sim) {
+    menu.classList.toggle("aberto", sim);
+    botao.setAttribute("aria-expanded", String(sim));
+    botao.setAttribute("aria-label", sim ? "Fechar menu" : "Abrir menu");
+  }
+  botao.addEventListener("click", function () { abrir(!menu.classList.contains("aberto")); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) abrir(false); });
+  document.addEventListener("click", function (e) { if (!e.target.closest("header")) abrir(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") abrir(false); });
+})();

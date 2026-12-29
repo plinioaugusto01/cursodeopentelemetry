@@ -48,13 +48,24 @@
   .brand{display:flex;align-items:center;gap:12px}
   .brand img{width:34px;height:34px}
   .brand span{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em;line-height:1.35;color:var(--purple2);border:1px solid #3b2f63;background:#16142a;border-radius:4px;padding:4px 10px}
-  header .btn{padding:10px 22px;font-size:15px}
-  header .btns{margin:0;gap:12px}
+  .brand span{white-space:nowrap}
+  header .wrap{gap:20px}
+  header .btn{padding:10px 22px;font-size:15px;white-space:nowrap}
+  nav{display:flex;align-items:center;gap:26px;margin:0 auto}
+  nav a{font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+  nav a:hover{color:var(--text);border-color:var(--purple)}
+  nav a:focus-visible,.brand:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--purple2);outline-offset:4px}
+  .menu-btn{display:none;width:42px;height:42px;flex:none;border:1px solid #3b2f63;border-radius:10px;background:#16142a;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .menu-btn i{width:18px;height:2px;border-radius:2px;background:var(--purple2)}
+  section{scroll-margin-top:77px}
 
   .hero{padding:64px 0 56px;border-top:none;background:radial-gradient(800px 500px at 15% 20%,rgba(167,139,250,.08),transparent 60%)}
   .hero .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
   .pill{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--purple2);background:#16142a;border:1px solid #3b2f63;border-radius:999px;padding:6px 16px}
-  .pill i{width:10px;height:10px;border-radius:50%;background:var(--purple);display:inline-block}
+  .pill i{width:9px;height:9px;border-radius:50%;background:var(--yellow);display:inline-block;animation:pulso 2s infinite}
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill-on{color:var(--yellow);background:#1d1a0c;border-color:#7a6b1c}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(253,224,71,.5)}70%,100%{box-shadow:0 0 0 8px rgba(253,224,71,0)}}
   .hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.05;margin:28px 0 24px;letter-spacing:-.02em}
   .hero h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--purple),var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p.lead{font-size:20px;color:var(--muted);max-width:640px}
@@ -127,6 +138,18 @@
   footer{border-top:1px solid #15151f;padding:36px 0;text-align:center;color:var(--muted);font-size:14px}
   footer img{width:40px;margin:0 auto 16px}
 
+  @media (max-width:1180px){
+    header .btn{margin-left:auto}
+    .menu-btn{display:flex}
+    nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;background:#0c0c13;border-bottom:1px solid #26263a;padding:8px 24px 16px;max-height:calc(100vh - 78px);overflow:auto}
+    nav.aberto{display:flex}
+    nav a{font-size:17px;padding:13px 0;border-bottom:1px solid #1d1d2a}
+    nav a:last-child{border-bottom:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .pill i{animation:none}
+  }
   @media (max-width:900px){
     .hero .grid,.instr .top{grid-template-columns:1fr}
     .cards3,.cards4,.stats{grid-template-columns:1fr}
@@ -134,12 +157,19 @@
     section{padding:40px 0}
     .btn{padding:16px 22px}
     .hero{padding:44px 0 40px}
-    header .btn-ghost{display:none}
     header .wrap{gap:12px}
     header .btn{padding:10px 14px;font-size:14px;white-space:nowrap}
     .brand{gap:8px}
     .brand img{width:28px;height:28px}
     .brand span{font-size:11px;padding:4px 8px}
+  }
+  @media (max-width:480px){
+    header .wrap{gap:10px;padding:0 16px}
+    header .btn{padding:10px 12px;font-size:13px}
+    .brand img{display:none}
+    .brand span{font-family:Outfit,system-ui,sans-serif;font-size:11px;letter-spacing:0;border:none;background:none;padding:0}
+    .menu-btn{width:38px;height:38px}
+    .pill{font-size:11px;padding:6px 12px}
   }
 </style>
 </head>
@@ -147,18 +177,29 @@
 
 <header>
   <div class="wrap">
-    <div class="brand"><img src="img/logo-opentelemetry.png" alt="Logo do OpenTelemetry"><span>OpenTelemetry Do Zero à Implementação</span></div>
-    <div class="btns">
-      <a class="btn btn-ghost" href="https://forms.gle/V1Y6uihry6ugbsZS8" target="_blank" rel="noopener">Checklist gratuito</a>
-      <a class="btn btn-buy js-compra" href="#investimento">Garantir Vaga</a>
-    </div>
+    <a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="img/logo-opentelemetry.png" alt=""><span>OpenTelemetry<br>Do Zero à Implementação</span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="#beneficios">Benefícios</a>
+      <a href="#publico">Para quem</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#instrutor">Instrutor</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://forms.gle/V1Y6uihry6ugbsZS8" target="_blank" rel="noopener">Checklist gratuito ↗</a>
+    </nav>
+    <a class="btn btn-buy js-compra" href="#investimento">Garantir Vaga</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="inicio">
   <div class="wrap grid">
     <div>
-      <span class="pill"><i></i>PRÉ-LISTA ABERTA • AMBIENTE 100% EM NUVEM</span>
+      <div class="pills">
+        <span class="pill pill-on"><i></i>MATRÍCULA ABERTA</span>
+        <span class="pill">TURMA INICIANDO EM 18 DE JANEIRO DE 2027</span>
+        <span class="pill">100% EM NUVEM</span>
+      </div>
       <h1>OpenTelemetry <em>Do Zero à Implementação</em></h1>
       <p class="lead">Aprenda a instrumentar aplicações, configurar o Collector e levar traces, métricas e logs para produção, sem ficar preso a um fornecedor.</p>
       <div class="note"><div class="ico">⤓</div><div><b>Ambiente 100% em Nuvem:</b> Não é obrigatório instalar nada localmente! Laboratórios prontos para uso.</div></div>
@@ -167,13 +208,13 @@
         <a class="btn btn-buy js-compra" href="#investimento">Quero Dominar o OpenTelemetry →</a>
         <a class="btn btn-ghost" href="https://forms.gle/V1Y6uihry6ugbsZS8" target="_blank" rel="noopener">Checklist gratuito ↗</a>
       </div>
-      <div class="checks"><span>Lançamento na 2ª quinzena de janeiro</span><span>Laboratórios em ambiente virtual</span></div>
+      <div class="checks"><span>Início em 18 de janeiro de 2027</span><span>Laboratórios em ambiente virtual</span></div>
     </div>
     <div class="cover"><img src="img/capa-curso.jpg" width="1024" height="1024" alt="OpenTelemetry Curso Capa"></div>
   </div>
 </section>
 
-<section>
+<section id="beneficios">
   <div class="wrap center">
     <img src="img/logo-opentelemetry.png" alt="Logo do OpenTelemetry" style="width:48px;margin:0 auto 16px">
     <h2>O padrão da indústria para observabilidade</h2>
@@ -186,7 +227,7 @@
   </div>
 </section>
 
-<section>
+<section id="publico">
   <div class="wrap center">
     <span class="tag">Público-Alvo</span>
     <h2>Para quem é este curso</h2>
@@ -201,7 +242,7 @@
   </div>
 </section>
 
-<section>
+<section id="modulos">
   <div class="wrap center">
     <img src="img/logo-opentelemetry.png" alt="Logo do OpenTelemetry" style="width:40px;margin:0 auto 12px">
     <span class="tag">Conteúdo Programático</span>
@@ -234,7 +275,7 @@
   </div>
 </section>
 
-<section>
+<section id="instrutor">
   <div class="wrap">
     <div class="center">
       <span class="tag">Seu instrutor</span>
@@ -286,7 +327,7 @@ FIM-DEPOIMENTOS
     <img class="logo" src="img/logo-opentelemetry.png" alt="Logo do OpenTelemetry">
     <span class="tag">Acesso Completo</span>
     <h2>Pronto para elevar seu nível e se diferenciar no mercado?</h2>
-    <p class="sub">Entre na pré-lista e garanta condição especial de lançamento.<br>Lançamento na segunda quinzena de janeiro.</p>
+    <p class="sub">Entre na pré-lista e garanta condição especial de lançamento.<br>Início do curso em 18 de janeiro de 2027.</p>
     <div class="price">
       <small>Investimento especial de lançamento</small>
       <strong><i>12x de</i> <span class="valor"><sup>R$</sup>49,90</span></strong>
@@ -306,7 +347,7 @@ FIM-DEPOIMENTOS
   </div>
 </section>
 
-<section>
+<section id="faq">
   <div class="wrap center">
     <span class="tag">Tire suas dúvidas</span>
     <h2>Perguntas Frequentes</h2>
